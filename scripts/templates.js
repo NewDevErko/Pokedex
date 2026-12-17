@@ -142,13 +142,15 @@ function detailRowTemplate(label, value) {
     return `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`;
 }
 
-function mainDetailTemplate(pokemon) {
-    return '<dl class="detail-main">'
-        + detailRowTemplate("Größe", (pokemon.height / 10).toLocaleString("de-DE") + " m")
-        + detailRowTemplate("Gewicht", (pokemon.weight / 10).toLocaleString("de-DE") + " kg")
-        + detailRowTemplate("Basis-Erfahrung", pokemon.experience ?? "Unbekannt")
-        + detailRowTemplate("Fähigkeiten", pokemon.abilities.map(localizedAbility).join(", "))
-        + '</dl>';
+function mainDetailTemplate(height, weight, experience, abilities) {
+    return `
+        <dl class="detail-main">
+            ${detailRowTemplate("Größe", height)}
+            ${detailRowTemplate("Gewicht", weight)}
+            ${detailRowTemplate("Basis-Erfahrung", experience)}
+            ${detailRowTemplate("Fähigkeiten", abilities)}
+        </dl>
+    `;
 }
 
 function statName(name) {

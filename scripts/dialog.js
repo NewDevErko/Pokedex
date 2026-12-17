@@ -57,12 +57,22 @@ function renderPokemonStats(pokemon) {
     return statsDetailTemplate(rows);
 }
 
+function renderPokemonMain(pokemon) {
+    const height = (pokemon.height / 10).toLocaleString("de-DE") + " m";
+    const weight = (pokemon.weight / 10).toLocaleString("de-DE") + " kg";
+    const experience = pokemon.experience ?? "Unbekannt";
+    const abilities = pokemon.abilities.map(localizedAbility).join(", ");
+
+    return mainDetailTemplate(height, weight, experience, abilities);
+}
+
 function renderActiveTab() {
     const content = document.getElementById("detailContent");
     const pokemon = currentDialogPokemon();
     const version = ++dialogState.version;
     updateActiveTabs();
-    if (dialogState.tab === "main") content.innerHTML = mainDetailTemplate(pokemon);
+    if (dialogState.tab === "main") {
+    content.innerHTML = renderPokemonMain(pokemon);}
     if (dialogState.tab === "stats") {content.innerHTML = renderPokemonStats(pokemon);}
     if (dialogState.tab === "evolution") loadDialogEvolution(pokemon, content, version);
 }
