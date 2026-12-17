@@ -18,7 +18,7 @@ const elements = {
 const appState = {
     pokemon: [],
     visiblePokemon: [],
-    nextUrl: collectionPages[0].url,
+    nextUrl: firstPageUrl,
     loading: false,
     error: false
 };

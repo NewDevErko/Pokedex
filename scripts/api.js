@@ -14,10 +14,7 @@ const pokemonNames = {
     35: "Piepi", 36: "Pixi", 37: "Vulpix", 38: "Vulnona",
     39: "Pummeluff", 40: "Knuddeluff"
 };
-const collectionPages = [
-    { url: apiBase + "/pokemon?limit=20&offset=0", ids: Array.from({ length: 20 }, (_, index) => index + 1) },
-    { url: apiBase + "/pokemon?limit=20&offset=20", ids: Array.from({ length: 20 }, (_, index) => index + 21) }
-];
+const firstPageUrl = apiBase + "/pokemon?limit=20&offset=0";
 const requestCache = new Map();
 const storagePrefix = "pokedex-v1:";
 const fallbackImage = "assets/img/unavailable.png";
@@ -99,14 +96,13 @@ async function fetchPagePokemon(entries) {
 }
 
 async function fetchPokemonPage(url) {
-    const pageIndex = collectionPages.findIndex(page => page.url === url);
-    if (pageIndex < 0) throw new Error("Unbekannte Pokémon-Auswahl");
     const page = await fetchJson(url);
-    const allowedIds = collectionPages[pageIndex].ids;
-    const entries = page.results.filter(entry => allowedIds.includes(getSpeciesId(entry.url)));
-    if (entries.length !== allowedIds.length) throw new Error("Unvollständige Pokémon-Auswahl");
-    const pokemon = await fetchPagePokemon(entries);
-    return { pokemon, next: collectionPages[pageIndex + 1]?.url ?? null };
+    const pokemon = await fetchPagePokemon(page.results);
+
+    return {
+        pokemon: pokemon,
+        next: page.next
+    };
 }
 
 function getSpeciesId(url) {
