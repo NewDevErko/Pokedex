@@ -7,7 +7,9 @@ function isSearchActive() {
 }
 
 function matchesSearch(pokemon, query) {
-    return pokemon.name.includes(query) || localizedPokemonName(pokemon).toLowerCase().includes(query);
+    return localizedPokemonName(pokemon)
+        .toLowerCase()
+        .includes(query);
 }
 
 function filterPokemon() {
