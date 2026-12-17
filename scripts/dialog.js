@@ -45,13 +45,25 @@ function updateActiveTabs() {
     });
 }
 
+function renderPokemonStats(pokemon) {
+    const rows = pokemon.stats.map(stat => {
+        const value = Number(stat.value) || 0;
+        const percent = Math.max(0, Math.min(100, value / 255 * 100));
+        const name = escapeHtml(statName(stat.name));
+
+        return statRowTemplate(name, value, percent);
+    }).join("");
+
+    return statsDetailTemplate(rows);
+}
+
 function renderActiveTab() {
     const content = document.getElementById("detailContent");
     const pokemon = currentDialogPokemon();
     const version = ++dialogState.version;
     updateActiveTabs();
     if (dialogState.tab === "main") content.innerHTML = mainDetailTemplate(pokemon);
-    if (dialogState.tab === "stats") content.innerHTML = statsDetailTemplate(pokemon);
+    if (dialogState.tab === "stats") {content.innerHTML = renderPokemonStats(pokemon);}
     if (dialogState.tab === "evolution") loadDialogEvolution(pokemon, content, version);
 }
 

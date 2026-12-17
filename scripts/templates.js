@@ -156,17 +156,24 @@ function statName(name) {
     return labels[name] || formatName(name);
 }
 
-function statRowTemplate(stat) {
-    const value = Number(stat.value) || 0;
-    const percent = Math.max(0, Math.min(100, value / 255 * 100));
-    return `<li class="stat-row"><span>${escapeHtml(statName(stat.name))}</span>
-        <span class="stat-track" aria-hidden="true">
-            <span class="stat-fill" style="width:${percent}%"></span>
-        </span><span class="stat-value">${value}</span></li>`;
+function statRowTemplate(name, value, percent) {
+    return `
+        <li class="stat-row">
+            <span>${name}</span>
+            <span class="stat-track" aria-hidden="true">
+                <span class="stat-fill" style="width:${percent}%"></span>
+            </span>
+            <span class="stat-value">${value}</span>
+        </li>
+    `;
 }
 
-function statsDetailTemplate(pokemon) {
-    return '<ul class="stat-list" aria-label="Basiswerte">' + pokemon.stats.map(statRowTemplate).join("") + '</ul>';
+function statsDetailTemplate(rows) {
+    return `
+        <ul class="stat-list" aria-label="Basiswerte">
+            ${rows}
+        </ul>
+    `;
 }
 
 function evolutionNodeTemplate(node, activeName) {
