@@ -105,21 +105,37 @@ function dialogTabsTemplate() {
     </div>`;
 }
 
-function dialogNavigationTemplate(index, count) {
-    const disabled = count <= 1 ? "disabled" : "";
-    return `<div class="dialog-navigation">
-        <button type="button" class="icon-button" aria-label="Vorheriges Pokémon"
-            data-id="prev-button" data-action="previous" ${disabled}>‹</button>
-        <span>${index + 1} von ${count}</span>
-        <button type="button" class="icon-button" aria-label="Nächstes Pokémon"
-            data-id="next-button" data-action="next" ${disabled}>›</button>
-    </div>`;
+function dialogNavigationTemplate(position, count, disabled) {
+    return `
+        <div class="dialog-navigation">
+            <button type="button" class="icon-button"
+                aria-label="Vorheriges Pokémon"
+                data-id="prev-button"
+                data-action="previous" ${disabled}>‹</button>
+
+            <span>${position} von ${count}</span>
+
+            <button type="button" class="icon-button"
+                aria-label="Nächstes Pokémon"
+                data-id="next-button"
+                data-action="next" ${disabled}>›</button>
+        </div>
+    `;
 }
 
-function dialogTemplate(pokemon, index, count) {
-    return dialogHeadingTemplate(pokemon) + dialogArtTemplate(pokemon)
-        + dialogTabsTemplate() + '<div id="detailContent" class="detail-content" aria-live="polite"></div>'
-        + dialogNavigationTemplate(index, count);
+function dialogTemplate(pokemon, position, count, disabled) {
+    return `
+        ${dialogHeadingTemplate(pokemon)}
+        ${dialogArtTemplate(pokemon)}
+        ${dialogTabsTemplate()}
+
+        <div id="detailContent"
+            class="detail-content"
+            aria-live="polite">
+        </div>
+
+        ${dialogNavigationTemplate(position, count, disabled)}
+    `;
 }
 
 function detailRowTemplate(label, value) {

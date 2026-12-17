@@ -25,7 +25,17 @@ function openPokemonDialog(id, opener) {
 
 function renderDialog() {
     const pokemon = currentDialogPokemon();
-    elements.dialogContent.innerHTML = dialogTemplate(pokemon, dialogState.index, dialogState.pokemon.length);
+    const count = dialogState.pokemon.length;
+    const position = dialogState.index + 1;
+    const disabled = count <= 1 ? "disabled" : "";
+
+    elements.dialogContent.innerHTML = dialogTemplate(
+        pokemon,
+        position,
+        count,
+        disabled
+    );
+
     renderActiveTab();
 }
 
