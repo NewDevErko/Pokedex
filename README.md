@@ -14,7 +14,7 @@ An internet connection is required to retrieve Pokémon data and artwork.
 
 ## Features
 
-- Loads 30 Pokémon on startup; six more can be loaded using the Load More button, for a total of 36 Pokémon.
+- Loads 20 Pokémon on startup; 20 more can be loaded using the Load More button, for a total of 40 Pokémon.
 - Fetches data from PokéAPI before rendering, with a loading indicator and a retry option.
 - Caches API responses in memory and compact Pokémon records in local browser storage.
 - Searches the currently loaded Pokémon by name (minimum three characters). Clearing the search field restores the collection.
