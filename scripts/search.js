@@ -38,5 +38,5 @@ function resultCountText() {
     const visible = appState.visiblePokemon.length;
     if (appState.loading && loaded === 0) return "Pokédex wird geladen…";
     if (isSearchActive()) return visible + " Treffer unter " + loaded + " geladenen Pokémon";
-    return loaded + " von " + Object.keys(pokemonNames).length + " Pokémon";
+    return loaded + " geladene Pokémon";
 }

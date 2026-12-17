@@ -1,22 +1,7 @@
 const apiBase = "https://pokeapi.co/api/v2";
-const pokemonNames = {
-    1: "Bisasam", 2: "Bisaknosp", 3: "Bisaflor",
-    4: "Glumanda", 5: "Glutexo", 6: "Glurak",
-    7: "Schiggy", 8: "Schillok", 9: "Turtok",
-    10: "Raupy", 11: "Safcon", 12: "Smettbo",
-    13: "Hornliu", 14: "Kokuna", 15: "Bibor",
-    16: "Taubsi", 17: "Tauboga", 18: "Tauboss",
-    19: "Rattfratz", 20: "Rattikarl", 21: "Habitak",
-    22: "Ibitak", 23: "Rettan", 24: "Arbok",
-    25: "Pikachu", 26: "Raichu", 27: "Sandan", 28: "Sandamer",
-    29: "Nidoran♀", 30: "Nidorina", 31: "Nidoqueen",
-    32: "Nidoran♂", 33: "Nidorino", 34: "Nidoking",
-    35: "Piepi", 36: "Pixi", 37: "Vulpix", 38: "Vulnona",
-    39: "Pummeluff", 40: "Knuddeluff"
-};
 const firstPageUrl = apiBase + "/pokemon?limit=20&offset=0";
 const requestCache = new Map();
-const storagePrefix = "pokedex-v1:";
+const storagePrefix = "pokedex-v2:";
 const fallbackImage = "assets/img/unavailable.png";
 
 async function fetchJson(url) {
@@ -76,10 +61,23 @@ function simplifyPokemon(data) {
     };
 }
 
+function getGermanPokemonName(species) {
+    const germanName = species.names.find(
+        entry => entry.language.name === "de"
+    );
+
+    return germanName?.name || species.name;
+}
+
 async function fetchPokemon(url) {
     const cachedPokemon = readCachedPokemon(url);
     if (cachedPokemon) return cachedPokemon;
+
     const pokemon = simplifyPokemon(await fetchJson(url));
+    const species = await fetchJson(pokemon.speciesUrl);
+
+    pokemon.germanName = getGermanPokemonName(species);
+
     cachePokemon(url, pokemon);
     return pokemon;
 }
@@ -109,13 +107,16 @@ function getSpeciesId(url) {
     return Number(url.split("/").filter(Boolean).pop());
 }
 
-function simplifyEvolution(chain) {
+async function simplifyEvolution(chain) {
+    const species = await fetchJson(chain.species.url);
+
     return {
         id: getSpeciesId(chain.species.url),
         name: chain.species.name,
-        children: chain.evolves_to
-            .filter(child => Object.hasOwn(pokemonNames, getSpeciesId(child.species.url)))
-            .map(simplifyEvolution)
+        germanName: getGermanPokemonName(species),
+        children: await Promise.all(
+            chain.evolves_to.map(simplifyEvolution)
+        )
     };
 }
 

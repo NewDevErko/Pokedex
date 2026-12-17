@@ -40,7 +40,7 @@ const germanAbilities = {
 };
 
 function localizedPokemonName(pokemon) {
-    return pokemonNames[pokemon.id] || formatName(pokemon.name);
+    return pokemon.germanName || formatName(pokemon.name);
 }
 
 function localizedAbility(name) {
