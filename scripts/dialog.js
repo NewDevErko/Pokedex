@@ -81,13 +81,39 @@ function isCurrentDetail(version) {
     return elements.dialog.open && version === dialogState.version;
 }
 
+function renderEvolutionNode(node, activeName) {
+    const current = node.name === activeName
+        ? " evolution-current"
+        : "";
+
+    const image = escapeHtml(getEvolutionImage(node.id));
+    const name = escapeHtml(localizedPokemonName(node));
+
+    return evolutionNodeTemplate(current, image, name);
+}
+
+function renderEvolutionBranch(node, activeName) {
+    const children = node.children.map(child =>
+        renderEvolutionBranch(child, activeName)
+    ).join("");
+
+    const branch = children
+        ? evolutionChildrenTemplate(children)
+        : "";
+
+    const nodeHtml = renderEvolutionNode(node, activeName);
+
+    return evolutionBranchTemplate(nodeHtml, branch);
+}
+
 async function loadDialogEvolution(pokemon, content, version) {
     content.innerHTML = evolutionLoadingTemplate();
     try {
         const chain = await fetchEvolution(pokemon);
         if (!isCurrentDetail(version)) return;
-        content.innerHTML = evolutionDetailTemplate(chain, pokemon.name);
-    } catch {
+        const tree = renderEvolutionBranch(chain, pokemon.name);
+        content.innerHTML = evolutionDetailTemplate(tree);}
+        catch {
         if (isCurrentDetail(version)) content.innerHTML = evolutionErrorTemplate();
     }
 }

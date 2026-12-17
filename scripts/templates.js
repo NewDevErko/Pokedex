@@ -178,22 +178,40 @@ function statsDetailTemplate(rows) {
     `;
 }
 
-function evolutionNodeTemplate(node, activeName) {
-    const current = node.name === activeName ? " evolution-current" : "";
-    return `<div class="evolution-node${current}">
-        <img src="${escapeHtml(getEvolutionImage(node.id))}" alt="" width="62" height="62" loading="lazy">
-        <span>${escapeHtml(localizedPokemonName(node))}</span>
-    </div>`;
+function evolutionNodeTemplate(current, image, name) {
+    return `
+        <div class="evolution-node${current}">
+            <img src="${image}" alt=""
+                width="62" height="62" loading="lazy">
+            <span>${name}</span>
+        </div>
+    `;
 }
 
-function evolutionBranchTemplate(node, activeName) {
-    const children = node.children.map(child => evolutionBranchTemplate(child, activeName)).join("");
-    const branch = children ? '<span class="evolution-arrow" aria-hidden="true">↓</span><ul>' + children + '</ul>' : "";
-    return '<li>' + evolutionNodeTemplate(node, activeName) + branch + '</li>';
+function evolutionBranchTemplate(nodeHtml, branch) {
+    return `
+        <li>
+            ${nodeHtml}
+            ${branch}
+        </li>
+    `;
 }
 
-function evolutionDetailTemplate(chain, activeName) {
-    return '<ul class="evolution-tree" aria-label="Entwicklungskette">' + evolutionBranchTemplate(chain, activeName) + '</ul>';
+function evolutionChildrenTemplate(children) {
+    return `
+        <span class="evolution-arrow" aria-hidden="true">↓</span>
+        <ul>
+            ${children}
+        </ul>
+    `;
+}
+
+function evolutionDetailTemplate(tree) {
+    return `
+        <ul class="evolution-tree" aria-label="Entwicklungskette">
+            ${tree}
+        </ul>
+    `;
 }
 
 function evolutionLoadingTemplate() {
