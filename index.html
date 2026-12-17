@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Entdecke ausgewählte Pokémon, ihre Typen, Basiswerte und Entwicklungen.">
+    <title>Pokédex | Pokémon entdecken</title>
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles/cards.css">
+    <link rel="stylesheet" href="styles/dialog.css">
+    <script defer src="scripts/api.js"></script>
+    <script defer src="scripts/templates.js"></script>
+    <script defer src="scripts/search.js"></script>
+    <script defer src="scripts/dialog.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="page-width header-inner">
+            <a class="brand" href="index.html" aria-label="Pokédex-Startseite">
+                <img src="assets/img/logo.png" width="42" height="42" alt="">
+                <span>Pokédex</span>
+            </a>
+            <form id="searchForm" class="search-form" role="search">
+                <label class="sr-only" for="searchInput">Geladene Pokémon suchen</label>
+                <input id="searchInput" data-id="search-input" type="search" placeholder="Pokémon suchen…" autocomplete="off" spellcheck="false">
+                <button id="searchButton" data-id="search-button" class="search-button" type="submit" aria-label="Pokémon suchen" disabled>Suchen</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="page-width main-content" data-id="content">
+        <div class="collection-heading">
+            <h1>Pokémon entdecken</h1>
+            <p id="resultCount" aria-live="polite">Pokédex wird geladen…</p>
+        </div>
+        <p id="searchHint" class="search-hint" hidden>Gib mindestens 3 Buchstaben ein.</p>
+        <div id="initialLoader" class="initial-loader" role="status">
+            <span class="spinner" aria-hidden="true"></span>
+            <p>Pokémon werden geladen…</p>
+        </div>
+        <ul id="pokemonList" class="pokemon-grid" aria-label="Pokémon-Sammlung"></ul>
+        <div id="searchMessage" aria-live="polite"></div>
+        <div class="load-more-area">
+            <p id="requestError" class="request-error" role="alert" hidden></p>
+            <button id="loadMoreButton" data-id="load-more-button" class="primary-button load-more" type="button" aria-label="Weitere Pokémon laden" disabled>
+                <span id="buttonSpinner" class="spinner small-spinner" hidden aria-hidden="true"></span>
+                <span id="loadMoreLabel">Weitere Pokémon laden</span>
+            </button>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-width footer-inner">
+            <span>Pokédex · API-Projekt</span>
+            <span>Daten von <a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer">PokéAPI</a></span>
+        </div>
+    </footer>
+
+    <dialog id="pokemonDialog" data-id="dialog" aria-label="Pokémon-Details">
+        <div id="dialogContent" class="dialog-panel" data-id="overlay-pokemon-name"></div>
+    </dialog>
+</body>
+</html>

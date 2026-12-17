@@ -1,0 +1,108 @@
+dialog {
+    color: var(--text);
+    border: 1px solid #405560;
+    background: var(--surface);
+    border-radius: 20px;
+    width: min(90vw, 480px);
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    overflow: auto;
+    box-shadow: 0 28px 80px #000a;
+}
+dialog::backdrop { background: #030b11bb; backdrop-filter: blur(3px); }
+.dialog-panel { width: 100%; }
+.dialog-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+}
+.dialog-heading h2 { margin: 0; font-size: 1.45rem; line-height: 1.1; overflow-wrap: anywhere; }
+.dialog-heading .card-number { display: block; margin-bottom: 5px; }
+.icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    border: 1px solid #455b65;
+    background: var(--surface-raised);
+    color: var(--text);
+    line-height: 1;
+    font-size: 1.4rem;
+}
+.icon-button:hover:not(:disabled) { background: #39505c; }
+.icon-button:disabled { opacity: .4; }
+.dialog-art { height: clamp(145px, 29vh, 220px); }
+.dialog-art::before { width: 165px; }
+.dialog-art img { max-width: 220px; max-height: 200px; width: 60%; }
+.dialog-types { justify-content: center; min-height: 50px; padding: 10px; }
+.dialog-tabs {
+    display: flex;
+    gap: 4px;
+    border-block: 1px solid var(--line);
+    padding: 6px 12px;
+    background: #132128;
+}
+.dialog-tabs button {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 4px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: .9rem;
+    font-weight: 650;
+}
+.dialog-tabs button[aria-pressed="true"] { color: var(--text); border-color: #425d67; background: #253944; }
+.dialog-tabs button:hover { color: var(--text); }
+.detail-content { padding: 20px; min-height: 191px; }
+.detail-main { margin: 0; }
+.detail-main div {
+    display: grid;
+    grid-template-columns: minmax(100px, 1fr) 1.4fr;
+    align-items: start;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid #354650;
+}
+.detail-main div:last-child { border-bottom: 0; }
+.detail-main dt { color: var(--muted); font-size: .85rem; }
+.detail-main dd { margin: 0; font-size: .88rem; font-weight: 650; overflow-wrap: anywhere; }
+.stat-list { display: grid; gap: 10px; list-style: none; padding: 0; margin: 0; }
+.stat-row { display: grid; grid-template-columns: 102px 1fr 30px; gap: 10px; align-items: center; font-size: .8rem; }
+.stat-value { text-align: right; font-variant-numeric: tabular-nums; }
+.stat-track { height: 8px; border-radius: 9px; background: #354752; overflow: hidden; }
+.stat-fill { height: 100%; border-radius: 9px; background: var(--accent); display: block; }
+.dialog-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--line);
+    padding: 12px 20px;
+    color: var(--muted);
+    font-size: .8rem;
+}
+.evolution-tree, .evolution-tree ul { margin: 0; padding: 0; list-style: none; }
+.evolution-tree ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.evolution-tree li { text-align: center; }
+.evolution-tree li > ul { border-top: 1px solid #405762; padding-top: 10px; margin-top: 10px; }
+.evolution-arrow { color: var(--muted); display: block; }
+.evolution-node { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; font-size: .78rem; padding: 4px; }
+.evolution-node img { width: 62px; height: 62px; object-fit: contain; }
+.evolution-current { color: var(--accent); font-weight: 700; }
+.detail-loading { color: var(--muted); display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 120px; }
+@media (max-width: 420px) {
+    .dialog-heading { padding: 12px 14px; }
+    .dialog-heading h2 { font-size: 1.25rem; }
+    .detail-content { padding: 14px; min-height: 185px; }
+    .dialog-navigation { padding: 10px 14px; }
+    .stat-row { grid-template-columns: 80px 1fr 27px; gap: 6px; font-size: .75rem; }
+    .dialog-tabs { padding-inline: 6px; }
+    .dialog-tabs button { font-size: .8rem; }
+}
